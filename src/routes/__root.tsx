@@ -133,7 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon-192.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "preconnect", href: supabaseOrigin, crossOrigin: "anonymous" },
+      { rel: "preconnect", href: supabaseOrigin, crossOrigin: "anonymous" as const },
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://images.unsplash.com" },
       // La police d'affichage est prioritaire pour le H1 du premier écran.
@@ -143,7 +143,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "/fonts/space-grotesk-latin-wght-normal.woff2",
         as: "font",
         type: "font/woff2",
-        crossOrigin: "anonymous",
+        crossOrigin: "anonymous" as const,
       },
     ],
     styles: [{ children: criticalCss }],

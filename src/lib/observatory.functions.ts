@@ -27,5 +27,5 @@ export const getObservatorySectors = createServerFn({ method: "GET" }).handler(a
     console.error("observatory sectors", error.message);
     return [];
   }
-  return JSON.parse(JSON.stringify(data ?? [])) as Record<string, unknown>[];
+  return (data ?? []) as unknown as Record<string, string | number | null>[];
 });

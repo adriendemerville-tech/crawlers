@@ -32,7 +32,7 @@ export interface NotFoundHeadContext {
   matches?: readonly { _notFound?: boolean; status?: string }[];
 }
 
-type MetaEntry = Record<string, string>;
+type MetaEntry = Record<string, string | undefined>;
 
 export function isNotFoundHeadContext(ctx: NotFoundHeadContext): boolean {
   const candidates = [ctx.match, ...(ctx.matches ?? [])];
@@ -60,14 +60,15 @@ function rewriteNotFoundMeta(entry: MetaEntry): MetaEntry {
  * quand le document rendu est une 404. Les autres balises, dont `robots` et les
  * liens (pas de canonical ajoutée), restent celles du head appelant.
  */
-export function withNotFoundHead<T extends { meta?: readonly MetaEntry[] }>(
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function withNotFoundHead<T extends { meta?: any[] }>(
   head: T,
   ctx: NotFoundHeadContext,
 ): T {
   if (!isNotFoundHeadContext(ctx) || head.meta == null) return head;
   return {
     ...head,
-    meta: head.meta.map((entry) => rewriteNotFoundMeta(entry)),
+    meta: head.meta.map((entry: MetaEntry | undefined) => (entry ? rewriteNotFoundMeta(entry) : entry)),
   } as T;
 }
 
