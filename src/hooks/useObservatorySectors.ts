@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { getObservatorySectors } from '@/lib/observatory.functions';
 
 export interface SectorData {
   sector: string;
@@ -59,17 +59,14 @@ export function useObservatorySectors(): ObservatorySectorsState {
     const fetch = async () => {
       try {
         // Fetch all observatory_sectors data
-        const { data, error } = await supabase
-          .from('observatory_sectors')
-          .select('*')
-          .order('period', { ascending: true });
+        const data = await getObservatorySectors();
 
-        if (error || !data) {
+        if (!data) {
           setState(prev => ({ ...prev, loading: false }));
           return;
         }
 
-        const sectors = data as SectorData[];
+        const sectors = data as unknown as SectorData[];
 
         // Extract unique sector names
         const sectorNames = [...new Set(sectors.map(s => s.sector))].sort();

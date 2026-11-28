@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { getObservatoryScans } from '@/lib/observatory.functions';
 
 type BooleanField = 'has_json_ld' | 'has_sitemap' | 'has_robots_txt' | 'has_meta_description'
   | 'has_open_graph' | 'has_twitter_cards' | 'has_canonical' | 'has_hreflang'
@@ -44,12 +44,9 @@ export function useObservatoryStats(): ObservatoryStats {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const { data, error } = await supabase
-          .from('scan_results')
-          .select('*')
-          .order('created_at', { ascending: true });
+        const data = await getObservatoryScans();
 
-        if (error || !data || data.length === 0) {
+        if (!data || data.length === 0) {
           setStats(prev => ({ ...prev, loading: false }));
           return;
         }
