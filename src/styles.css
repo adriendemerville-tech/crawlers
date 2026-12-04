@@ -76,7 +76,10 @@
   justify-content: center;
 }
 .header-nav-mobile {
-  display: flex;
+  /* Sous 40rem la rangée (Audit, Crawl, SERPs, Cocoon, ou Tarifs + Audit)
+     est tassée dans le header. On la masque ; la nav desktop, inchangée,
+     s'affiche à partir de 40rem. */
+  display: none;
   align-items: center;
 }
 @media (width >= 40rem) {
