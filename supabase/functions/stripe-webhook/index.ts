@@ -86,7 +86,7 @@ try {
         const { data: updatedProfile, error: updateError } = await supabase
           .from("profiles")
           .update({ 
-            credits_balance: supabase.rpc ? undefined : undefined, // see below
+            credits_balance: undefined, // see below
             updated_at: new Date().toISOString()
           })
           .eq("user_id", userId)
