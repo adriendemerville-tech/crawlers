@@ -12,3 +12,10 @@ Note : les anciennes tables parmenion_* existent toujours → l'orchestrateur no
 
 - [ ] Audit et test des connexions CMS + déploiement contenu/code correctif (en attente du mode de test)
 - [ ] Audit et test du Social Hub + publication de posts (en attente du mode de test)
+
+## Vérification des dépendances des fonctions existantes
+- [x] Installer les paquets manquants pour e-mails, Paddle et connecteurs.
+- [x] Isoler React 18 des e-mails sans changer React 19 du site.
+- [x] Corriger les erreurs de syntaxe de process-email-queue et validate-connector.
+- [x] Vérifier les cinq fonctions concernées sans les exécuter ; les six modèles d'e-mails se rendent localement sans envoi.
+- [ ] Vérification Deno du MCP OAuth généré : 39 erreurs de types, bloquée par les annotations effacées dans la sortie du SDK ; dépendances disponibles, fichier généré laissé intact.

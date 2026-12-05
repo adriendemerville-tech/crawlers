@@ -163,8 +163,7 @@ Deno.serve(handleRequest(async (req) => {
       }
 
       try {
-        await sendLovableEmail(
-          {
+        const emailRequest = {
             ...(payload.run_id ? { run_id: payload.run_id } : {}),
             to: payload.to,
             from: payload.from,
@@ -177,7 +176,9 @@ Deno.serve(handleRequest(async (req) => {
             external_id: payload.external_id,
             idempotency_key: payload.idempotency_key,
             unsubscribe_token: payload.unsubscribe_token,
-          },
+          };
+        await sendLovableEmail(
+          emailRequest,
           // sendUrl is optional — when LOVABLE_SEND_URL is not set, the library
           // falls back to the default Lovable API endpoint (https://api.lovable.dev).
           // Set LOVABLE_SEND_URL as a Supabase secret to override (e.g. for local dev).
@@ -252,4 +253,4 @@ Deno.serve(handleRequest(async (req) => {
     JSON.stringify({ processed: totalProcessed }),
     { headers: { 'Content-Type': 'application/json' } }
   )
-})
+}));

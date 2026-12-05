@@ -12,17 +12,17 @@ Deno.serve(handleRequest(async (req) => {
 try {
     const auth = await getAuthenticatedUser(req);
     if (!auth) {
-      return jsonError('Unauthorized', code: 'UNAUTHORIZED', 401);
+      return jsonError('Unauthorized', 401);
     }
 
     if (auth.planType !== 'agency_premium' && !auth.isAdmin) {
-      return jsonError('Pro Agency+ required', code: 'PLAN_REQUIRED', 403);
+      return jsonError('Pro Agency+ required', 403);
     }
 
     const { type, config, sample } = await req.json();
 
     if (!type) {
-      return jsonError('type required', code: 'MISSING_TYPE', 400);
+      return jsonError('type required', 400);
     }
 
     let preview: any[] = [];
@@ -123,7 +123,7 @@ try {
             const conn = new ssh2.Client();
             const timeout = setTimeout(() => { conn.end(); reject(new Error('Timeout')); }, 15000);
             conn.on('ready', () => {
-              conn.sftp((err: Error, sftp: any) => {
+              conn.sftp((err, sftp) => {
                 if (err) { clearTimeout(timeout); conn.end(); reject(err); return; }
                 // Read last 20 lines
                 const stream = sftp.createReadStream(config.log_path, { encoding: 'utf8' });
@@ -180,7 +180,7 @@ try {
               if (objects[0].Key?.endsWith('.gz')) {
                 const bytes = await getResp.Body.transformToByteArray();
                 const ds = new DecompressionStream('gzip');
-                content = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text();
+                content = await new Response(new Blob([new Uint8Array(bytes)]).stream().pipeThrough(ds)).text();
               } else {
                 content = await getResp.Body.transformToString();
               }
@@ -246,6 +246,6 @@ try {
     });
   } catch (error) {
     console.error('[validate-connector] Error:', error);
-    return jsonError(error instanceof Error ? error.message : 'Internal error', code: 'INTERNAL_ERROR', 500);
+    return jsonError(error instanceof Error ? error.message : 'Internal error', 500);
   }
 }));
